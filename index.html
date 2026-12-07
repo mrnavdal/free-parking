@@ -4,7 +4,8 @@ const LIST = 'https://maps.app.goo.gl/9wgwLDr9xn4UkeZM6';
 const go = () => location.replace(LIST);
 setTimeout(go, 1500); // ponytail: adblockers block gc.zgo.at, redirect anyway
 </script>
+<!-- ponytail: count only links we shared (with utm_source); bare-URL hits are crawlers -->
 <!-- GoatCounter reads utm_source/utm_campaign from the query string; count() uses sendBeacon, so it survives the redirect -->
 <script data-goatcounter="https://dalibro.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}'
-  async src="https://gc.zgo.at/count.v4.js" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+" crossorigin="anonymous" onload="goatcounter.count(); go()" onerror="go()"></script>
+  async src="https://gc.zgo.at/count.v4.js" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+" crossorigin="anonymous" onload="if (/utm_source=/.test(location.search)) goatcounter.count(); go()" onerror="go()"></script>
 <a href="https://maps.app.goo.gl/9wgwLDr9xn4UkeZM6">Free parking list</a>
